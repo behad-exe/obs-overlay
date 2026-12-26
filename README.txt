@@ -31,8 +31,11 @@ ORDEN DE CAPAS EN OBS (de abajo hacia arriba en la lista de fuentes):
 2. Arriba de ellas: el Browser Source del overlay (scene-*.html).
 
 Así las fuentes se ven a través de las zonas transparentes del overlay.
-La colección importada (escenas/g_ppy1-escenas.json) ya trae este orden:
+La colección importada (escenas/g_ppy1-escenas.json, nombre "g_ppy1-violet-noir")
+usa las 5 escenas de Violet Noir en GitHub Pages y ya trae este orden:
 "Overlay - Jugando" está arriba de "Window Capture".
+Posiciones: las 5 capas de overlay van en X 0, Y 0, escala 100 % (1920×1080).
+Window Capture va en X 472, Y 96, escala 73.33 %, y equivale a 1408×792.
 
 COORDENADAS DE VENTANAS (Escena "Jugando", según el CSS de Violet Noir):
 - Avatar VTuber   : X 48  · Y 230 · 260×260

@@ -1,5 +1,5 @@
 {
-    "name": "g_ppy1-escenas",
+    "name": "g_ppy1-violet-noir",
     "DesktopAudioDevice1": {
         "prev_ver": 553648128,
         "name": "Desktop Audio",
@@ -253,7 +253,7 @@
                 "is_local_file": false,
                 "width": 1920,
                 "height": 1080,
-                "url": "https://behad-exe.github.io/obs-overlay/scene-iniciar.html"
+                "url": "https://behad-exe.github.io/obs-overlay/disenos/violet-noir/scene-iniciar.html"
             },
             "mixers": 255,
             "sync": 0,
@@ -291,7 +291,7 @@
                 "is_local_file": false,
                 "width": 1920,
                 "height": 1080,
-                "url": "https://behad-exe.github.io/obs-overlay/scene-jugando.html"
+                "url": "https://behad-exe.github.io/obs-overlay/disenos/violet-noir/scene-jugando.html"
             },
             "mixers": 255,
             "sync": 0,
@@ -329,7 +329,7 @@
                 "is_local_file": false,
                 "width": 1920,
                 "height": 1080,
-                "url": "https://behad-exe.github.io/obs-overlay/scene-esperar.html"
+                "url": "https://behad-exe.github.io/obs-overlay/disenos/violet-noir/scene-esperar.html"
             },
             "mixers": 255,
             "sync": 0,
@@ -367,7 +367,7 @@
                 "is_local_file": false,
                 "width": 1920,
                 "height": 1080,
-                "url": "https://behad-exe.github.io/obs-overlay/scene-pausa.html"
+                "url": "https://behad-exe.github.io/obs-overlay/disenos/violet-noir/scene-pausa.html"
             },
             "mixers": 255,
             "sync": 0,
@@ -405,7 +405,7 @@
                 "is_local_file": false,
                 "width": 1920,
                 "height": 1080,
-                "url": "https://behad-exe.github.io/obs-overlay/scene-fin.html"
+                "url": "https://behad-exe.github.io/obs-overlay/disenos/violet-noir/scene-fin.html"
             },
             "mixers": 255,
             "sync": 0,
