@@ -12,7 +12,6 @@ acentos violeta (#B79CFF).
 /scripts/main.js         -> Lógica de relojes y temporizadores
 /styles/main.css         -> Sistema de diseño, variables y animaciones
 scene-*.html             -> Archivos individuales para Browser Sources
-server.py                -> Servidor local para servir archivos (necesario para iFrames)
 index.html               -> Página de previsualización y galería
 
 --- CONFIGURACIÓN EN OBS (Browser Source: 1920×1080) ---
@@ -40,14 +39,13 @@ COORDENADAS DE VENTANAS (Escena "Jugando", según el CSS de scene-jugando.html):
 - Chat (All-Chat) : X 24  · Y 408 · 296×536
 - Juego (16:9)    : X 359 · Y 88  · 1522×856
 
---- SERVIDOR Y PUBLICACIÓN (TAILSCALE) ---
-Se requiere un servidor local para que los iFrames funcionen correctamente:
-1. Local: `python server.py` -> http://localhost:8000
-2. HTTPS (Tu Tailnet): `python server.py --serve`
-   -> URL: https://<tu-maquina>.<tu-tailnet>.ts.net/scene-jugando.html
-   (Ideal si OBS corre en otro PC de tu red).
-3. Público: `python server.py --funnel`
-Antes de --serve o --funnel ejecuta una vez `tailscale up` (login en navegador).
+--- PUBLICACIÓN (GITHUB PAGES) ---
+El overlay se publica con GitHub Pages desde la rama `main`:
+- Galería:   https://behad-exe.github.io/obs-overlay/
+- Escena:    https://behad-exe.github.io/obs-overlay/scene-jugando.html
+- Diseños:   https://behad-exe.github.io/obs-overlay/disenos/violet-noir/scene-jugando.html
+Añade la URL de la escena como Browser Source en OBS (1920×1080).
+Para publicar un cambio: haz commit y push a `main`. Pages se actualiza solo.
 
 --- EDICIÓN ---
 - Handles sociales: Edita directamente en cada `scene-*.html` (busca las etiquetas <span> con los nombres).
@@ -57,5 +55,4 @@ Antes de --serve o --funnel ejecuta una vez `tailscale up` (login en navegador).
 
 --- RECURSOS ---
 - All-Chat (Chat Overlay): https://allch.at
-- Tailscale (Serve/Funnel): https://tailscale.com
 ================================================================================

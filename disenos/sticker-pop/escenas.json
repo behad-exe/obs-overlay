@@ -244,7 +244,7 @@
                 "is_local_file": false,
                 "width": 1920,
                 "height": 1080,
-                "url": "http://localhost:8000/disenos/sticker-pop/scene-jugando.html"
+                "url": "https://behad-exe.github.io/obs-overlay/disenos/sticker-pop/scene-jugando.html"
             },
             "mixers": 255,
             "sync": 0,
@@ -282,7 +282,7 @@
                 "is_local_file": false,
                 "width": 1920,
                 "height": 1080,
-                "url": "http://localhost:8000/disenos/sticker-pop/scene-fin.html"
+                "url": "https://behad-exe.github.io/obs-overlay/disenos/sticker-pop/scene-fin.html"
             },
             "mixers": 255,
             "sync": 0,

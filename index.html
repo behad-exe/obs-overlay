@@ -45,7 +45,7 @@
 </header>
 
 <div class="note">
-  Ejecuta <code>python server.py</code> y añade cada escena como Browser Source.<br>
+  Usa la URL de GitHub Pages y añade cada escena como Browser Source.<br>
   Tus fuentes van <strong>debajo</strong> del overlay en OBS. El overlay va arriba.<br>
   Jugando: Juego (16:9) X 359 · Y 88 · 1522×856 · Avatar X 24 · Y 88 · 296×296 · Chat X 24 · Y 408 · 296×536.
 </div>
@@ -105,7 +105,7 @@
 
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var url = location.origin !== "null" ? location.origin + "/" + b.getAttribute("data-copy") : b.getAttribute("data-copy");
+      var url = new URL(b.getAttribute("data-copy"), location.href).href;
       if (navigator.clipboard) navigator.clipboard.writeText(url);
       var old = b.textContent; b.textContent = "¡Copiado!"; setTimeout(function () { b.textContent = old; }, 1600);
     });
