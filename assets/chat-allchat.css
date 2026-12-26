@@ -1,0 +1,118 @@
+/* MINIMAL — CLEAN CHAT v2 · All-Chat · caja 296×536 (pegar en
+   dashboard → overlay → Advanced → Custom CSS) */
+
+:root {
+  --chat-show-avatars: none;
+  --chat-show-timestamps: none;
+  --chat-message-gap: 8px;
+  --bubble: rgba(13, 13, 20, 0.88);
+  --acento: #a78bfa;
+}
+
+/* Indicadores de plataforma (esquina superior) fuera */
+.platform-status-indicators { display: none; }
+
+/* Lista: sin scrollbar visible en una caja estrecha */
+.space-y-3 { gap: 8px; scrollbar-width: none; }
+.space-y-3::-webkit-scrollbar,
+.overlay-live-body::-webkit-scrollbar { display: none; }
+
+/* Mensajes (el centinela de scroll queda fuera, caja a cero) */
+.space-y-3 > div:not(.scroll-anchor) {
+  background: var(--bubble);
+  border-left: 3px solid var(--acento);
+  border-radius: 4px;
+  padding: 8px 10px;
+  box-shadow: none;
+}
+.scroll-anchor {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 0 !important;
+}
+
+/* Borde izquierdo con el color de cada plataforma */
+.chat-message[data-platform="twitch"]   { border-left-color: #9146ff; }
+.chat-message[data-platform="youtube"]  { border-left-color: #ff0033; }
+.chat-message[data-platform="kick"]     { border-left-color: #53fc18; }
+.chat-message[data-platform="tiktok"]   { border-left-color: #ffffff; }
+.chat-message[data-platform="discord"]  { border-left-color: #5865f2; }
+.chat-message[data-platform="facebook"] { border-left-color: #1877f2; }
+
+/* Icono de plataforma junto al nombre, pequeño */
+.platform-badge-icon {
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+.platform-badge-icon svg,
+.platform-badge-icon img { width: 14px; height: 14px; }
+
+/* Nombre de usuario */
+.chat-username {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+/* Insignias de usuario (sub/mod…), pequeñas */
+.flex.items-center.gap-1 { gap: 3px; }
+.flex.items-center.gap-1 img { width: 13px; height: 13px; }
+
+/* Texto del mensaje */
+.break-words {
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: #e8e8ee;
+  overflow-wrap: break-word;
+}
+.break-words img {
+  height: 1.4em;
+  vertical-align: -0.28em;
+  margin: 0 0.06em;
+}
+
+/* Eventos: todo en violeta, sin animaciones ni decoración */
+.event-message {
+  --event-scale: 1;
+  --event-min-height: 0;
+  --event-animation: none;
+  --event-decor: none;
+  --event-border-width: 0;
+  --event-icon-size: 1.1rem;
+  --event-icon-filter: none;
+  --event-icon-animation: none;
+  --event-title-size: 12px;
+  --event-title-spacing: 0;
+  --event-title-color: #ffffff;
+  --event-title-shadow: none;
+  --event-value-size: 14px;
+  --event-value-color: #ffffff;
+  --event-value-shadow: none;
+  --event-text-size: 13px;
+  --event-meta-color: #777780;
+  --event-indent: 1.6rem;
+  --event-accent-subscription: #a78bfa;
+  --event-accent-bits: #a78bfa;
+  --event-accent-raid: #a78bfa;
+  --event-accent-super-chat: #a78bfa;
+  --event-accent-channel-points: #a78bfa;
+  --event-accent-gift: #a78bfa;
+  --event-accent-follow: #a78bfa;
+  --event-accent-like: #a78bfa;
+  --event-accent-member: #a78bfa;
+}
+.space-y-3 > div.event-message {
+  border-left: 3px solid var(--event-accent-color, #a78bfa);
+  background: rgba(76, 29, 149, 0.28);
+  box-shadow: none;
+}
+
+/* Opcional: desvanecer la parte superior de la lista
+.space-y-3 {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 44px);
+          mask-image: linear-gradient(180deg, transparent, #000 44px);
+} */

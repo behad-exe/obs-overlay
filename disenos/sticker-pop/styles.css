@@ -1,0 +1,104 @@
+/* Sticker Pop — overlay claro y divertido: amarillo, rosa, contornos negros gruesos */
+:root {
+  --bg: #ffe066;
+  --panel: #ffffff;
+  --ink: #141414;
+  --accent: #ff3d81;
+  --accent2: #2ec4ff;
+  --text: #141414;
+  --muted: #555555;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: transparent !important; overflow: hidden; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font-family: "Arial Black", Impact, Arial, sans-serif; color: var(--text); }
+/* Fondo opaco con máscara: blanco = visible, negro = transparente. Cada escena define --mask. */
+.bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--bg);
+  -webkit-mask-image: var(--mask); mask-image: var(--mask);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+
+.card {
+  position: absolute; z-index: 1;
+  background: var(--panel);
+  border: 5px solid var(--ink);
+  box-shadow: 14px 14px 0 var(--ink);
+}
+.hero {
+  left: 120px; top: 140px; width: 1000px; height: 760px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+}
+.hero h1 { font-size: 96px; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; text-align: center; }
+.hero .timer { font-family: Consolas, "Courier New", monospace; font-size: 136px; font-weight: 900; color: var(--accent); text-shadow: 5px 5px 0 var(--ink); }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.badge {
+  position: absolute; z-index: 2;
+  background: var(--accent); color: #ffffff;
+  border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  padding: 8px 18px; font-size: 22px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+body.jugando .badge { left: 96px; top: 84px; }
+body:not(.jugando) .badge { left: 150px; top: 168px; }
+
+.big { position: absolute; z-index: 1; left: 84px; top: 846px; font-size: 128px; font-weight: 900; text-transform: uppercase; color: var(--accent); text-shadow: 7px 7px 0 var(--ink); letter-spacing: -.02em; }
+.bigclock { position: absolute; z-index: 1; right: 84px; top: 890px; font-family: Consolas, "Courier New", monospace; font-size: 64px; font-weight: 900; color: var(--ink); }
+
+.strip { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 84px; display: flex; align-items: center; gap: 18px; padding: 0 84px; }
+.chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+  padding: 6px 14px; font-size: 13px; font-weight: 900; color: var(--ink); text-transform: uppercase; white-space: nowrap;
+}
+.chip img { width: 16px; height: 16px; filter: grayscale(1); }
+/* Jugando: los 7 enlaces van abajo, entre el logo y el reloj (x 600..~1440, y ~990..1060). */
+body.jugando .strip { left: 600px; right: auto; bottom: 8px; gap: 12px; padding: 0; }
+body.jugando .strip .chip { font-size: 11px; padding: 5px 10px; gap: 6px; }
+
+/* Ventanas: fondo transparente, marco negro con esquinas rosas y etiqueta */
+[data-slot] {
+  position: absolute; z-index: 2;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  background-size: 44px 7px, 7px 44px, 44px 7px, 7px 44px, 44px 7px, 7px 44px, 44px 7px, 7px 44px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  border: 0 !important; border-radius: 0 !important;
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+[data-slot]::before {
+  content: attr(data-slot);
+  position: absolute; top: 0; left: 0; z-index: 2;
+  padding: 3px 10px; background: var(--accent); color: #ffffff;
+  border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+  font-size: 11px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; pointer-events: none;
+}
+[data-slot] iframe { width: 100%; height: 100%; border: 0; background: transparent; }
+[data-slot="chat"] { background-color: var(--panel) !important; overflow: hidden; }
+
+/* Jugando: juego 1360×765 (16:9) a la izquierda; avatar y chat a la derecha */
+body.jugando [data-slot="avatar"] { left: 1500px; top: 60px; width: 340px; height: 340px; }
+body.jugando [data-slot="chat"] { left: 1500px; top: 430px; width: 340px; height: 395px; }
+body.jugando [data-slot="gameplay"] { left: 60px; top: 60px; width: 1360px; height: 765px; }
+/* Otras escenas */
+body:not(.jugando) [data-slot="avatar"] { left: 1300px; top: 140px; width: 420px; height: 420px; }
+body:not(.jugando) [data-slot="chat"] { left: 1300px; top: 580px; width: 420px; height: 340px; }
+
+/* Áreas StreamElements: alertas y follows. Transparentes, marco discontinuo. */
+.se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 1px dashed var(--accent); outline-offset: -1px; }
+.se::before { opacity: .75; }
+body.jugando [data-slot="notif-kick"] { left: 500px; top: 90px; width: 400px; height: 110px; }
+body.jugando [data-slot="notif-twitch"] { left: 500px; top: 220px; width: 400px; height: 110px; }
+body.jugando [data-slot="follow-kick"] { left: 1060px; top: 690px; width: 210px; height: 110px; }
+body.jugando [data-slot="follow-twitch"] { left: 820px; top: 690px; width: 210px; height: 110px; }
+body:not(.jugando) [data-slot="notif-kick"] { left: 180px; top: 240px; width: 380px; height: 110px; }
+body:not(.jugando) [data-slot="notif-twitch"] { left: 180px; top: 370px; width: 380px; height: 110px; }
+body:not(.jugando) [data-slot="follow-kick"] { left: 180px; top: 770px; width: 230px; height: 110px; }
+body:not(.jugando) [data-slot="follow-twitch"] { left: 440px; top: 770px; width: 230px; height: 110px; }

@@ -1,0 +1,5 @@
+# Archivos locales de la app y adjuntos del chat
+.cloud-attachments/
+.freebuff/
+__pycache__/
+*.pyc

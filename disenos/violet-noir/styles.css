@@ -1,0 +1,144 @@
+/* Violet Noir — negro profundo, morado y tipografía blanca fina. Sin barras: composición orbital. */
+:root {
+  --bg: #07060b;
+  --panel: #0c0a13;
+  --violet: #8b5cf6;
+  --accent: #b79cff;
+  --line: rgba(183, 156, 255, .55);
+  --text: #ffffff;
+  --muted: #9b93b3;
+  --font: "Bahnschrift", "Segoe UI", "Trebuchet MS", sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: transparent !important; overflow: hidden; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; font-family: var(--font); color: var(--text); }
+
+/* Fondo: negro con degradados morados, rejilla fina y máscara SVG (--mask por escena) */
+.bg {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 82% 14%, rgba(139, 92, 246, .26), transparent 42%),
+    radial-gradient(circle at 6% 94%, rgba(139, 92, 246, .14), transparent 38%),
+    linear-gradient(rgba(183, 156, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183, 156, 255, .05) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
+  overflow: hidden;
+  animation: grid 16s linear infinite;
+  /* Máscara CSS: la unión de rectángulos opacos deja los huecos transparentes.
+     Otras escenas: hueco de avatar (1400,150 380×380). */
+  --m: linear-gradient(#000 0 0);
+  -webkit-mask-image: var(--m), var(--m), var(--m), var(--m);
+  mask-image: var(--m), var(--m), var(--m), var(--m);
+  -webkit-mask-size: 100% 150px, 100% 550px, 1400px 380px, 140px 380px;
+  mask-size: 100% 150px, 100% 550px, 1400px 380px, 140px 380px;
+  -webkit-mask-position: 0 0, 0 530px, 0 150px, 1780px 150px;
+  mask-position: 0 0, 0 530px, 0 150px, 1780px 150px;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+/* Jugando: huecos de avatar (48,230 260×260) y juego (472,96 1408×792) */
+body.jugando .bg {
+  -webkit-mask-image: var(--m), var(--m), var(--m), var(--m), var(--m), var(--m), var(--m);
+  mask-image: var(--m), var(--m), var(--m), var(--m), var(--m), var(--m), var(--m);
+  -webkit-mask-size: 100% 96px, 100% 192px, 472px 134px, 48px 260px, 164px 260px, 472px 398px, 40px 792px;
+  mask-size: 100% 96px, 100% 192px, 472px 134px, 48px 260px, 164px 260px, 472px 398px, 40px 792px;
+  -webkit-mask-position: 0 0, 0 888px, 0 96px, 0 230px, 308px 230px, 0 490px, 1880px 96px;
+  mask-position: 0 0, 0 888px, 0 96px, 0 230px, 308px 230px, 0 490px, 1880px 96px;
+}
+@keyframes grid {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 0 0, 64px 64px, 64px 64px; }
+}
+/* Capas animadas dentro de .bg: la máscara SVG también las recorta, así las zonas transparentes siguen transparentes */
+.bg::before, .bg::after { content: ""; position: absolute; pointer-events: none; }
+.bg::before {
+  inset: -25%;
+  background:
+    radial-gradient(closest-side, rgba(139, 92, 246, .32), transparent 72%) 18% 26% / 52% 52% no-repeat,
+    radial-gradient(closest-side, rgba(183, 156, 255, .16), transparent 72%) 80% 78% / 44% 44% no-repeat,
+    radial-gradient(closest-side, rgba(76, 29, 149, .38), transparent 72%) 62% 8% / 38% 38% no-repeat;
+  animation: drift 24s linear infinite;
+}
+/* Bucle perfecto: 0% y 100% son idénticos y el recorrido es cerrado (sin alternate) */
+@keyframes drift {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+  25%  { transform: translate3d(2%, 2%, 0) scale(1.07); }
+  50%  { transform: translate3d(4%, -1%, 0) scale(1.03); }
+  75%  { transform: translate3d(-1%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(-3%, -2%, 0) scale(1); }
+}
+.bg::after {
+  left: 50%; top: 50%; width: 2200px; height: 2200px; margin: -1100px 0 0 -1100px;
+  background: conic-gradient(from 0deg, transparent 0 55%, rgba(139, 92, 246, .09) 78%, transparent 90%);
+  animation: spin 36s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Acento lateral morado */
+.edge { position: absolute; left: 0; top: 0; width: 6px; height: 1080px; z-index: 0; background: linear-gradient(180deg, var(--violet), transparent 70%); }
+.ring { position: absolute; z-index: 0; border-radius: 50%; border: 1px solid rgba(183, 156, 255, .16); pointer-events: none; }
+body.jugando .ring { left: 1580px; top: 900px; width: 300px; height: 300px; }
+body:not(.jugando) .ring { left: 1500px; top: 880px; width: 320px; height: 320px; }
+
+/* --- Jugando --- */
+.brand { position: absolute; left: 48px; top: 52px; z-index: 1; display: flex; align-items: center; gap: 10px; font: 600 12px var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--text); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 14px var(--violet); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.clock { position: absolute; left: 44px; top: 78px; z-index: 1; font-family: var(--mono); font-size: 62px; font-weight: 300; letter-spacing: -.02em; color: var(--text); }
+.date { position: absolute; left: 48px; top: 154px; z-index: 1; font-family: var(--mono); font-size: 12px; letter-spacing: .24em; color: var(--muted); }
+.tagline { position: absolute; left: 48px; top: 966px; z-index: 1; font: 600 11px var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.ghost { position: absolute; left: 472px; top: 916px; z-index: 1; font-family: var(--font); font-size: 120px; font-weight: 200; letter-spacing: .08em; text-transform: uppercase; color: rgba(183, 156, 255, .09); }
+.socials { position: absolute; z-index: 3; display: flex; flex-wrap: nowrap; gap: 22px; }
+body.jugando .socials { left: auto; right: 48px; top: 962px; }
+body:not(.jugando) .socials { left: 124px; top: 948px; }
+.soc { display: flex; align-items: center; gap: 8px; font: 500 13px var(--font); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.soc img { width: 16px; height: 16px; filter: grayscale(1) brightness(1.8) opacity(.8); }
+
+/* --- Otras escenas: composición tipográfica sin tarjeta --- */
+.kicker { position: absolute; left: 124px; top: 196px; z-index: 1; font: 600 12px var(--mono); letter-spacing: .34em; text-transform: uppercase; color: var(--accent); }
+.hero-title { position: absolute; left: 116px; top: 236px; z-index: 1; font-family: var(--font); font-size: 172px; font-weight: 200; letter-spacing: .01em; line-height: .95; text-transform: uppercase; color: var(--text); }
+.rule { position: absolute; left: 124px; top: 452px; z-index: 1; width: 260px; height: 4px; background: linear-gradient(90deg, var(--accent), transparent); }
+.timer { position: absolute; left: 120px; top: 480px; z-index: 1; font-family: var(--mono); font-size: 150px; font-weight: 300; letter-spacing: -.02em; color: var(--accent); text-shadow: 0 0 42px rgba(139, 92, 246, .55); }
+.note { position: absolute; left: 126px; top: 700px; z-index: 1; font: 500 14px var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+
+/* Ventanas: fondo transparente, visor con esquinas moradas */
+[data-slot] {
+  position: absolute; z-index: 2;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  background-size: 26px 2px, 2px 26px, 26px 2px, 2px 26px, 26px 2px, 2px 26px, 26px 2px, 2px 26px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+  background-repeat: no-repeat;
+  border: 0 !important; border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--line), 0 0 30px rgba(139, 92, 246, .16);
+}
+[data-slot]::before {
+  content: attr(data-slot);
+  position: absolute; top: 0; left: 0; z-index: 2;
+  padding: 4px 9px; background: rgba(7, 6, 11, .85); color: var(--accent);
+  font: 600 9px var(--mono); letter-spacing: .26em; text-transform: uppercase; pointer-events: none;
+}
+[data-slot] iframe { width: 100%; height: 100%; border: 0; background: transparent; }
+[data-slot="chat"] { background-color: var(--panel) !important; overflow: hidden; }
+
+/* Jugando: juego 1408×792 (16:9) */
+body.jugando [data-slot="avatar"] { left: 48px; top: 230px; width: 260px; height: 260px; }
+body.jugando [data-slot="chat"] { left: 48px; top: 520px; width: 260px; height: 420px; }
+body.jugando [data-slot="gameplay"] { left: 472px; top: 96px; width: 1408px; height: 792px; }
+/* Otras escenas */
+body:not(.jugando) [data-slot="avatar"] { left: 1400px; top: 150px; width: 380px; height: 380px; }
+body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; height: 380px; }
+
+/* Áreas StreamElements: alertas y follows. Transparentes, marco discontinuo. */
+.se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 1px dashed var(--accent); outline-offset: -1px; }
+.se::before { opacity: .75; }
+/* Jugando: follow-kick y follow-twitch fuera del área de juego (tira superior, y 14..72). Caja baja (58px): el banner mide 57px de alto, sin aire de más. */
+body.jugando [data-slot="follow-kick"] { left: 1000px; top: 14px; width: 210px; height: 58px; }
+body.jugando [data-slot="follow-twitch"] { left: 1230px; top: 14px; width: 210px; height: 58px; }
+body:not(.jugando) [data-slot="follow-kick"] { left: 1160px; top: 700px; width: 200px; height: 58px; }
+body:not(.jugando) [data-slot="follow-twitch"] { left: 1160px; top: 780px; width: 200px; height: 58px; }

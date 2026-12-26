@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overlay Package — Previsualización OBS</title>
+<!-- Página de previsualización: los únicos controles del paquete viven aquí.
+     Los overlays (scene-*.html) no contienen botones ni menús. -->
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#08080e;color:#f5f2ff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding:52px 6vw 70px}
+  header{max-width:1240px;margin:0 auto 14px}
+  .kicker{font-family:Consolas,monospace;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#b79cff}
+  h1{font-size:40px;font-weight:700;letter-spacing:-.02em;margin:14px 0 12px}
+  header p{color:#a39fb5;font-size:16px;line-height:1.6;max-width:760px}
+  .note{max-width:1240px;margin:26px auto 0;border:1px solid rgba(183,156,255,.35);background:rgba(139,92,246,.08);
+    padding:18px 22px;font-size:14px;line-height:1.65;color:#cfc9e6}
+  .note strong{color:#f5f2ff}
+  .grid{max-width:1240px;margin:44px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{border:1px solid rgba(183,156,255,.28);background:#0c0c14}
+  .card .head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid rgba(245,242,255,.09)}
+  .card .head .t{font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+  .card .head .n{font-family:Consolas,monospace;font-size:11px;color:#b79cff;letter-spacing:.2em}
+  /* Damero: demuestra la transparencia real del overlay */
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;
+    background:conic-gradient(#23232f 25%,#191922 0 50%,#23232f 0 75%,#191922 0) 0 0/28px 28px}
+  .thumb iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+  .card .foot{display:flex;gap:12px;padding:16px 20px;border-top:1px solid rgba(245,242,255,.09)}
+  .btn{flex:1;text-align:center;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:12px 10px;color:#0b0b13;background:#b79cff;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#d8c7ff}
+  .btn.ghost{background:transparent;color:#b79cff;border:1px solid rgba(183,156,255,.5)}
+  .btn.ghost:hover{background:rgba(139,92,246,.14)}
+  .desc{padding:0 20px 18px;color:#8f8aa3;font-size:13px;line-height:1.55}
+  footer{max-width:1240px;margin:56px auto 0;color:#8f8aa3;font-size:13px;line-height:1.8;border-top:1px solid rgba(245,242,255,.09);padding-top:26px}
+  footer code{color:#b79cff;font-family:Consolas,monospace}
+  .ok{color:#b79cff}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">OBS Browser Source</div>
+  <h1>Overlays · 5 escenas</h1>
+</header>
+
+<div class="note">
+  Ejecuta <code>python server.py</code> y añade cada escena como Browser Source.<br>
+  Tus fuentes van <strong>debajo</strong> del overlay en OBS. El overlay va arriba.<br>
+  Jugando: Juego (16:9) X 359 · Y 88 · 1522×856 · Avatar X 24 · Y 88 · 296×296 · Chat X 24 · Y 408 · 296×536.
+</div>
+
+<main class="grid" id="grid">
+  <article class="card">
+    <div class="head"><span class="t">Iniciando</span><span class="n">SCENE 01</span></div>
+    <div class="thumb"><iframe src="scene-iniciar.html" title="Iniciando"></iframe></div>
+    <p class="desc">Iniciando · cuenta atrás 5:00</p>
+    <div class="foot"><a class="btn" href="scene-iniciar.html">Abrir escena</a><button class="btn ghost" data-copy="scene-iniciar.html">Copiar URL</button></div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="t">Jugando — Layout</span><span class="n">SCENE 02</span></div>
+    <div class="thumb"><iframe src="scene-jugando.html" title="Jugando"></iframe></div>
+    <p class="desc">Jugando · avatar, chat y juego</p>
+    <div class="foot"><a class="btn" href="scene-jugando.html">Abrir escena</a><button class="btn ghost" data-copy="scene-jugando.html">Copiar URL</button></div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="t">Espera</span><span class="n">SCENE 03</span></div>
+    <div class="thumb"><iframe src="scene-esperar.html" title="Espera"></iframe></div>
+    <p class="desc">Espera · cuenta atrás 5:00</p>
+    <div class="foot"><a class="btn" href="scene-esperar.html">Abrir escena</a><button class="btn ghost" data-copy="scene-esperar.html">Copiar URL</button></div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="t">Pausa técnica</span><span class="n">SCENE 04</span></div>
+    <div class="thumb"><iframe src="scene-pausa.html" title="Pausa técnica"></iframe></div>
+    <p class="desc">Pausa técnica</p>
+    <div class="foot"><a class="btn" href="scene-pausa.html">Abrir escena</a><button class="btn ghost" data-copy="scene-pausa.html">Copiar URL</button></div>
+  </article>
+
+  <article class="card">
+    <div class="head"><span class="t">Fin</span><span class="n">SCENE 05</span></div>
+    <div class="thumb"><iframe src="scene-fin.html" title="Fin"></iframe></div>
+    <p class="desc">Fin del stream</p>
+    <div class="foot"><a class="btn" href="scene-fin.html">Abrir escena</a><button class="btn ghost" data-copy="scene-fin.html">Copiar URL</button></div>
+  </article>
+</main>
+
+<footer>
+  <span class="ok">●</span> Handles sociales: editar en cada <code>scene-*.html</code>.
+</footer>
+
+<script>
+  // Escala cada iframe 1920×1080 al ancho de su miniatura (solo en esta página de preview)
+  function fit() {
+    document.querySelectorAll(".thumb").forEach(function (t) {
+      var f = t.querySelector("iframe");
+      if (f) f.style.transform = "scale(" + (t.clientWidth / 1920) + ")";
+    });
+  }
+  window.addEventListener("resize", fit);
+  document.addEventListener("DOMContentLoaded", fit);
+  setTimeout(fit, 600);
+
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var url = location.origin !== "null" ? location.origin + "/" + b.getAttribute("data-copy") : b.getAttribute("data-copy");
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      var old = b.textContent; b.textContent = "¡Copiado!"; setTimeout(function () { b.textContent = old; }, 1600);
+    });
+  });
+</script>
+</body>
+</html>
