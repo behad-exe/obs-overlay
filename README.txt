@@ -9,8 +9,7 @@ con morado, tipografía blanca, fondo animado en bucle y acento violeta (#8B5CF6
 --- ESTRUCTURA DE ARCHIVOS ---
 /escenas/                -> Colección de OBS (importar en OBS: Colección > Importar)
 /assets/icons/           -> Iconos SVG reales de marcas (Twitch, Kick, TikTok, etc.)
-/disenos/violet-noir/    -> Diseño principal: styles.css y main.js que usan scene-*.html
-/disenos/                -> Otros diseños: sidebar-split, sticker-pop, terminal-crt
+/disenos/violet-noir/    -> Único diseño: styles.css y main.js que usan scene-*.html
 scene-*.html             -> Archivos individuales para Browser Sources (Violet Noir)
 index.html               -> Página de previsualización y galería
 
@@ -46,7 +45,6 @@ COORDENADAS DE VENTANAS (Escena "Jugando", según el CSS de Violet Noir):
 El overlay se publica con GitHub Pages desde la rama `main`:
 - Galería:   https://behad-exe.github.io/obs-overlay/
 - Escena:    https://behad-exe.github.io/obs-overlay/scene-jugando.html
-- Otros diseños: https://behad-exe.github.io/obs-overlay/disenos/sidebar-split/scene-jugando.html
 Añade la URL de la escena como Browser Source en OBS (1920×1080).
 Para publicar un cambio: haz commit y push a `main`. Pages se actualiza solo.
 
