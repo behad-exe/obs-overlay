@@ -1,7 +1,6 @@
-/* Violet Noir — relojes, cuenta atrás y escala responsive */
+/* Violet Noir — fondo sincronizado y escala responsive */
 (function () {
   "use strict";
-  const pad = (n) => String(n).padStart(2, "0");
 
   // Mismo fondo en todas las escenas: la animación usa la hora actual como fase.
   document.documentElement.style.setProperty("--sync", (Date.now() / 1000).toFixed(2) + "s");
@@ -19,15 +18,4 @@
   }
   fitStage();
   window.addEventListener("resize", fitStage);
-
-  function tickClocks() {
-    const now = new Date();
-    const time = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
-    document.querySelectorAll("[data-clock]").forEach((el) => { el.textContent = time; });
-    const date = pad(now.getDate()) + " / " + pad(now.getMonth() + 1) + " / " + now.getFullYear();
-    document.querySelectorAll("[data-date]").forEach((el) => { el.textContent = date; });
-  }
-  tickClocks();
-  setInterval(tickClocks, 1000);
-
 })();
