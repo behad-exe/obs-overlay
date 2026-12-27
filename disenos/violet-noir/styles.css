@@ -138,9 +138,11 @@ body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; 
 [data-slot="video"] { left: 124px; top: 512px; width: 720px; height: 405px; }
 
 /* Fin: redes más grandes */
-body.fin .socials { padding: 14px 22px; gap: 28px; }
-body.fin .soc { font-size: 17px; gap: 10px; }
-body.fin .soc img { width: 22px; height: 22px; }
+/* Fin: redes más grandes, en 2 filas (4 + 3), y el mensaje pegado encima */
+body.fin .socials { left: 124px; top: auto; bottom: 40px; display: grid; grid-template-columns: repeat(4, auto); gap: 14px 36px; padding: 16px 24px; }
+body.fin .soc { font-size: 20px; gap: 11px; }
+body.fin .soc img { width: 26px; height: 26px; }
+body.fin .cta { top: auto; bottom: 176px; }
 
 /* Áreas StreamElements: follows. Sin marco, sin borde y sin etiqueta: solo se ve el banner real. */
 .se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 0 !important; border: 0 !important; overflow: visible !important; }
