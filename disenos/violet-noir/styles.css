@@ -130,11 +130,13 @@ body.jugando [data-slot="gameplay"] { left: 472px; top: 96px; width: 1408px; hei
 body:not(.jugando) [data-slot="avatar"] { left: 1400px; top: 150px; width: 380px; height: 380px; }
 body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; height: 380px; }
 
-/* Áreas StreamElements: alertas y follows. Transparentes, marco discontinuo. */
-.se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 1px dashed var(--accent); outline-offset: -1px; }
-.se::before { opacity: .75; }
-/* Jugando: follow-kick y follow-twitch fuera del área de juego (tira superior, y 14..72). Caja baja (58px): el banner mide 57px de alto, sin aire de más. */
-body.jugando [data-slot="follow-kick"] { left: 1000px; top: 14px; width: 210px; height: 58px; }
-body.jugando [data-slot="follow-twitch"] { left: 1230px; top: 14px; width: 210px; height: 58px; }
-body:not(.jugando) [data-slot="follow-kick"] { left: 1160px; top: 700px; width: 200px; height: 58px; }
-body:not(.jugando) [data-slot="follow-twitch"] { left: 1160px; top: 780px; width: 200px; height: 58px; }
+/* Áreas StreamElements: follows. Transparentes, marco discontinuo, sin etiqueta de texto. */
+.se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 1px dashed var(--accent); outline-offset: -1px; overflow: visible !important; }
+.se::before { content: none !important; }
+/* Tamaño real del banner de follow de StreamElements: 340×55. La caja es 340×58 para no cortar nada. */
+/* Jugando: los dos follows centrados sobre el área de juego (472..1880), en la tira superior (y 14..72). */
+body.jugando [data-slot="follow-kick"] { left: 826px; top: 14px; width: 340px; height: 58px; }
+body.jugando [data-slot="follow-twitch"] { left: 1186px; top: 14px; width: 340px; height: 58px; }
+/* Otras escenas: columna izquierda del chat (termina en x 1380), una caja sobre la otra. */
+body:not(.jugando) [data-slot="follow-kick"] { left: 1040px; top: 700px; width: 340px; height: 58px; }
+body:not(.jugando) [data-slot="follow-twitch"] { left: 1040px; top: 770px; width: 340px; height: 58px; }
