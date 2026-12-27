@@ -36,6 +36,13 @@
   footer{max-width:1240px;margin:56px auto 0;color:#8f8aa3;font-size:13px;line-height:1.8;border-top:1px solid rgba(245,242,255,.09);padding-top:26px}
   footer code{color:#b79cff;font-family:Consolas,monospace}
   .ok{color:#b79cff}
+  .trans{max-width:1240px;margin:34px auto 0;border:1px solid rgba(183,156,255,.28);background:#0c0c14;
+    display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;padding:20px}
+  @media (max-width:900px){.trans{grid-template-columns:1fr}}
+  .trans video{width:100%;aspect-ratio:16/9;display:block;background:#08080e}
+  .trans h2{font-size:18px;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+  .trans p{color:#8f8aa3;font-size:13px;line-height:1.6;margin-bottom:16px}
+  .trans .btns{display:flex;gap:12px;max-width:520px}
 </style>
 </head>
 <body>
@@ -49,6 +56,15 @@
   Tus fuentes van <strong>debajo</strong> del overlay en OBS. El overlay va arriba.<br>
   Jugando: Juego (16:9) X 472 · Y 96 · 1408×792 · Avatar X 48 · Y 230 · 260×260 · Chat X 48 · Y 520 · 260×420.
 </div>
+
+<section class="trans">
+  <video src="trans.webm" muted loop playsinline autoplay></video>
+  <div>
+    <h2>Transición Stinger</h2>
+    <p>WebM con transparencia real (alfa), 1920×1080, 60 fps, 1.5 s. Descarga el archivo y cárgalo en OBS como Stinger (Video File). El punto de transición va al final.</p>
+    <div class="btns"><a class="btn" href="trans.webm" download="trans-webm">Descargar transición</a><button class="btn ghost" data-copy="trans.webm">Copiar URL</button></div>
+  </div>
+</section>
 
 <main class="grid" id="grid">
   <article class="card">
