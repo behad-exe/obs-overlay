@@ -10,13 +10,13 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%;overflow:hidden}
   body{background:#08080e;color:#f5f2ff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;
-    padding:14px 16px;display:flex;flex-direction:column;gap:12px}
-  .grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-  .card{display:flex;flex-direction:column;min-height:0;border:1px solid rgba(183,156,255,.28);background:#0c0c14}
+    padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .card{display:flex;flex-direction:column;border:1px solid rgba(183,156,255,.28);background:#0c0c14}
   .card .head{padding:9px 12px;border-bottom:1px solid rgba(245,242,255,.09);
     font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* Damero: demuestra la transparencia real del overlay */
-  .thumb{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;
     background:conic-gradient(#23232f 25%,#191922 0 50%,#23232f 0 75%,#191922 0) 0 0/28px 28px}
   .thumb iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
   .card .foot{display:flex;gap:8px;padding:9px 12px;border-top:1px solid rgba(245,242,255,.09)}
@@ -25,7 +25,7 @@
   .btn:hover{background:#d8c7ff}
   .btn.ghost{background:transparent;color:#b79cff;border:1px solid rgba(183,156,255,.5)}
   .btn.ghost:hover{background:rgba(139,92,246,.14)}
-  .trans{flex:0 0 auto;border:1px solid rgba(183,156,255,.28);background:#0c0c14;
+  .trans{border:1px solid rgba(183,156,255,.28);background:#0c0c14;
     display:flex;align-items:center;gap:14px;padding:10px 12px}
   .trans video{width:176px;aspect-ratio:16/9;display:block;background:#08080e;flex:0 0 auto}
   .trans .btns{display:flex;gap:8px;width:340px;max-width:100%}
@@ -76,12 +76,14 @@
   function fit() {
     document.querySelectorAll(".thumb").forEach(function (t) {
       var f = t.querySelector("iframe");
-      if (f) f.style.transform = "scale(" + (t.clientWidth / 1920) + ")";
+      if (f && t.clientWidth) f.style.transform = "scale(" + (t.clientWidth / 1920) + ")";
     });
   }
   window.addEventListener("resize", fit);
-  document.addEventListener("DOMContentLoaded", fit);
-  setTimeout(fit, 600);
+  window.addEventListener("load", fit);
+  fit();
+  requestAnimationFrame(fit);
+  setTimeout(fit, 300);
 
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
