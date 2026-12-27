@@ -97,6 +97,10 @@ body:not(.jugando) .socials { left: 124px; top: 948px; }
 .hero-title { position: absolute; left: 116px; top: 236px; z-index: 1; font-family: var(--font); font-size: 172px; font-weight: 200; letter-spacing: .01em; line-height: .95; text-transform: uppercase; color: var(--text); }
 .rule { position: absolute; left: 124px; top: 452px; z-index: 1; width: 260px; height: 4px; background: linear-gradient(90deg, var(--accent), transparent); }
 .note { position: absolute; left: 126px; top: 700px; z-index: 1; font: 500 14px var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+body.pausa .note { top: 474px; }
+/* Títulos largos: más pequeños para que no lleguen al avatar */
+body.esperar .hero-title, body.fin .hero-title { font-size: 140px; }
+.cta { position: absolute; left: 126px; top: 762px; z-index: 1; font: 600 20px var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 
 /* Ventanas: fondo transparente, visor con esquinas moradas */
 [data-slot] {
@@ -129,6 +133,14 @@ body.jugando [data-slot="gameplay"] { left: 472px; top: 96px; width: 1408px; hei
 /* Otras escenas */
 body:not(.jugando) [data-slot="avatar"] { left: 1400px; top: 150px; width: 380px; height: 380px; }
 body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; height: 380px; }
+
+/* Hueco reservado para el video (Esperar y Pausa): 720×405, 16:9 */
+[data-slot="video"] { left: 124px; top: 512px; width: 720px; height: 405px; }
+
+/* Fin: redes más grandes */
+body.fin .socials { padding: 14px 22px; gap: 28px; }
+body.fin .soc { font-size: 17px; gap: 10px; }
+body.fin .soc img { width: 22px; height: 22px; }
 
 /* Áreas StreamElements: follows. Sin marco, sin borde y sin etiqueta: solo se ve el banner real. */
 .se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 0 !important; border: 0 !important; overflow: visible !important; }
