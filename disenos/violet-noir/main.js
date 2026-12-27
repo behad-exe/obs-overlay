@@ -3,6 +3,9 @@
   "use strict";
   const pad = (n) => String(n).padStart(2, "0");
 
+  // Mismo fondo en todas las escenas: la animación usa la hora actual como fase.
+  document.documentElement.style.setProperty("--sync", (Date.now() / 1000).toFixed(2) + "s");
+
   // Escala el lienzo 1920×1080 a la ventana sin deformar. El juego 16:9 conserva su proporción.
   function fitStage() {
     const stage = document.querySelector(".stage");
@@ -27,16 +30,4 @@
   tickClocks();
   setInterval(tickClocks, 1000);
 
-  const cdHost = document.querySelector("[data-countdown]");
-  if (cdHost) {
-    const total = Math.max(1, parseInt(cdHost.getAttribute("data-countdown"), 10) || 300);
-    const end = Date.now() + total * 1000;
-    const txt = document.getElementById("cdTime");
-    function tickCd() {
-      const remain = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      if (txt) txt.textContent = pad(Math.floor(remain / 60)) + ":" + pad(remain % 60);
-      if (remain > 0) setTimeout(tickCd, 250);
-    }
-    tickCd();
-  }
 })();
