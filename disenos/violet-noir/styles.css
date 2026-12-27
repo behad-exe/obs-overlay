@@ -138,9 +138,12 @@ body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; 
 [data-slot="video"] { left: 124px; top: 512px; width: 720px; height: 405px; }
 
 /* Fin: redes más grandes */
-/* Fin: redes en una fila y todo centrado en la zona izquierda (centro en x = 762) */
-body.fin .socials { left: 762px; top: auto; bottom: 40px; transform: translateX(-50%); }
-body.fin .cta { left: 762px; top: auto; bottom: 132px; transform: translateX(-50%); white-space: nowrap; }
+/* Fin: 2 filas (4 + 3) en pirámide invertida, centradas en la zona izquierda (centro en x = 762) */
+body.fin .socials { left: 762px; top: auto; bottom: 40px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 26px; }
+body.fin .soc-row { display: flex; align-items: center; gap: 32px; }
+body.fin .soc { font-size: 22px; gap: 12px; }
+body.fin .soc img { width: 28px; height: 28px; }
+body.fin .cta { left: 762px; top: auto; bottom: 178px; transform: translateX(-50%); white-space: nowrap; }
 
 /* Áreas StreamElements: follows. Sin marco, sin borde y sin etiqueta: solo se ve el banner real. */
 .se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 0 !important; border: 0 !important; overflow: visible !important; }
