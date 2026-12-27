@@ -140,23 +140,3 @@ body.jugando [data-slot="follow-kick"] { left: 1000px; top: 14px; width: 210px; 
 body.jugando [data-slot="follow-twitch"] { left: 1230px; top: 14px; width: 210px; height: 58px; }
 body:not(.jugando) [data-slot="follow-kick"] { left: 1160px; top: 700px; width: 200px; height: 58px; }
 body:not(.jugando) [data-slot="follow-twitch"] { left: 1160px; top: 780px; width: 200px; height: 58px; }
-
-/* Transición de entrada (1.5 s): barrido negro-violeta + contenido que sube.
-   Usa los colores, fuentes y acentos de Violet Noir. */
-.veil {
-  position: absolute; inset: 0; z-index: 40; pointer-events: none;
-  background: linear-gradient(90deg, var(--bg) calc(100% - 5px), var(--accent) calc(100% - 5px) calc(100% - 3px), var(--violet));
-  box-shadow: 0 0 90px rgba(139, 92, 246, .5);
-  animation: sweep 1.5s cubic-bezier(.76, 0, .24, 1) both;
-}
-@keyframes sweep {
-  from { transform: translateX(0); }
-  to   { transform: translateX(101%); }
-}
-.kicker, .hero-title, .rule, .note, .clock, .date, .ghost, .socials, [data-slot], .edge {
-  animation: intro 1s cubic-bezier(.2, .7, .2, 1) .25s both;
-}
-@keyframes intro {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
-}
