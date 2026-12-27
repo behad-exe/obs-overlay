@@ -130,8 +130,8 @@ body.jugando [data-slot="gameplay"] { left: 472px; top: 96px; width: 1408px; hei
 body:not(.jugando) [data-slot="avatar"] { left: 1400px; top: 150px; width: 380px; height: 380px; }
 body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; height: 380px; }
 
-/* Áreas StreamElements: follows. Transparentes, marco discontinuo, sin etiqueta de texto. */
-.se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 1px dashed var(--accent); outline-offset: -1px; overflow: visible !important; }
+/* Áreas StreamElements: follows. Sin marco, sin borde y sin etiqueta: solo se ve el banner real. */
+.se { z-index: 4; background-image: none !important; box-shadow: none !important; outline: 0 !important; border: 0 !important; overflow: visible !important; }
 .se::before { content: none !important; }
 /* Tamaño real del banner de follow de StreamElements: 340×55. La caja es 340×58 para no cortar nada. */
 /* Jugando: los dos follows centrados sobre el área de juego (472..1880), en la tira superior (y 14..72). */
