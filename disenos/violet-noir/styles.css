@@ -134,8 +134,8 @@ body.jugando [data-slot="gameplay"] { left: 472px; top: 96px; width: 1408px; hei
 body:not(.jugando) [data-slot="avatar"] { left: 1400px; top: 150px; width: 380px; height: 380px; }
 body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; height: 380px; }
 
-/* Hueco reservado para el video (Esperar y Pausa): 720×405, 16:9 */
-[data-slot="video"] { left: 124px; top: 512px; width: 720px; height: 405px; }
+/* Video de relleno (Esperar y Pausa): 720×405, 16:9 */
+.video-slot { position: absolute; z-index: 1; left: 124px; top: 512px; width: 720px; height: 405px; object-fit: cover; display: block; background: #000; }
 
 /* Fin: redes más grandes */
 /* Fin: 2 filas (4 + 3) en pirámide invertida, centradas en la zona izquierda (centro en x = 762) */
