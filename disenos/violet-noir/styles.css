@@ -136,7 +136,8 @@ body:not(.jugando) [data-slot="chat"] { left: 1400px; top: 562px; width: 380px; 
 
 /* Video de relleno (Esperar y Pausa): 720×405, 16:9 */
 .video-slot { position: absolute; z-index: 1; left: 124px; top: 512px; width: 720px; height: 405px; object-fit: cover; display: block; background: #000; }
-body.esperar .video-slot { object-fit: contain; }
+/* Esperar: el cuadro mide igual que el clip del gato (436×450) para que no tenga bandas negras */
+body.esperar .video-slot { left: 124px; top: 477px; width: 436px; height: 450px; object-fit: cover; }
 
 /* Fin: redes más grandes */
 /* Fin: 2 filas (4 + 3) en pirámide invertida, centradas en la zona izquierda (centro en x = 762) */
