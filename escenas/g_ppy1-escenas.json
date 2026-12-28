@@ -91,7 +91,24 @@
     "canvases": [],
     "current_transition": "Fade",
     "transition_duration": 300,
-    "transitions": [],
+    "transitions": [
+        {
+            "name": "Stinger",
+            "id": "obs_stinger_transition",
+            "settings": {
+                "path": "",
+                "tp_type": 0,
+                "transition_point": 750,
+                "hw_decode": false,
+                "preload": false,
+                "enable_monitoring": false,
+                "audio_fade_style": 0,
+                "track_matte_enabled": false,
+                "track_matte_layout": 0,
+                "invert_matte": false
+            }
+        }
+    ],
     "quick_transitions": [
         {
             "name": "Cut",
